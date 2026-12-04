@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Позитив</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#tap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tap.on{display:flex}
+#tap i{width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 55%,#d99a00);box-shadow:0 0 28px #ffd66b,0 0 80px rgba(255,200,60,.7);animation:pulse 1.6s ease-in-out infinite;position:relative}
+#tap i::after{content:"";position:absolute;left:43px;top:32px;border-style:solid;border-width:22px 0 22px 34px;border-color:transparent transparent transparent #5a3a00}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 40px #ffe28a,0 0 110px rgba(255,200,60,.9)}}
+a{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));z-index:2;color:#fff;text-decoration:none;font:600 15px system-ui,sans-serif;background:rgba(0,0,0,.4);padding:8px 12px;border-radius:20px;opacity:.7}
+</style>
+</head>
+<body>
+<video id="v" src="v.mp4" poster="p.jpg" playsinline preload="auto"></video>
+<button id="tap" aria-label="Смотреть"><i></i></button>
+<a href="../">← галерея</a>
+<script>
+const v = document.getElementById('v'), tap = document.getElementById('tap');
+const go = () => { v.muted = false; v.volume = 1; return v.play(); };
+go().catch(() => tap.classList.add('on'));
+tap.onclick = () => { tap.classList.remove('on'); go(); };
+v.onclick = () => v.paused ? go() : v.pause();
+v.onended = () => tap.classList.add('on');
+</script>
+</body>
+</html>

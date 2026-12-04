@@ -20,6 +20,10 @@ a.card{display:block;background:#fff8ee;color:#4a2a4a;text-decoration:none;paddi
 a.card:hover,a.card:focus-visible{transform:rotate(0) translateY(-8px) scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,.45);outline:none}
 a.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;background:#222}
 .cap{margin-top:10px;text-align:center;font-weight:800;font-size:clamp(15px,2vw,19px)}
+.gold{background:linear-gradient(160deg,#fff6d8,#ffe7a0);animation:glow 2.2s ease-in-out infinite}
+.gold .date{color:#a8802a}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px #ffd24a,0 0 18px 4px rgba(255,205,70,.75),0 0 46px 12px rgba(255,180,40,.4)}50%{box-shadow:0 0 0 3px #ffe07a,0 0 30px 9px rgba(255,215,90,.95),0 0 80px 24px rgba(255,185,45,.6)}}
+a.card.gold:hover,a.card.gold:focus-visible{box-shadow:0 0 0 3px #ffe07a,0 0 34px 12px rgba(255,215,90,1),0 0 90px 28px rgba(255,185,45,.65)}
 .date{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#9a7a8a}
 footer{margin-top:44px;text-align:center;font-size:14px;opacity:.75}
 </style>
@@ -36,6 +40,7 @@ footer{margin-top:44px;text-align:center;font-size:14px;opacity:.75}
 <a class="card" style="--r:1deg" href="lego/"><img src="img/lego.webp" alt=""><div class="cap">Собери нас<span class="date">16.07.2026</span></div></a>
 <a class="card" style="--r:-2deg" href="dexter/"><img src="img/dexter.webp" alt=""><div class="cap">Декстер<span class="date">06.08.2026</span></div></a>
 <a class="card" style="--r:1.5deg" href="kushat/"><img src="img/kushat.webp" alt=""><div class="cap">Ам-ням<span class="date">05.10.2026</span></div></a>
+<a class="card gold" style="--r:-1.5deg" href="pozitiv/"><img src="img/pozitiv.webp" alt=""><div class="cap">Позитив ✨<span class="date">05.12.2026</span></div></a>
 </div>
 <footer>и это только начало ✨</footer>
 </main>
